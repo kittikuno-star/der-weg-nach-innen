@@ -10,6 +10,7 @@ import {
   SunMedium,
 } from "lucide-react";
 
+import { ProgrammeTeaser } from "@/components/programme/Programme2027";
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
@@ -99,6 +100,8 @@ export default function EnglishHomePage() {
           <ArrowDown className="h-5 w-5 motion-safe:animate-bounce" />
         </a>
       </section>
+
+      <ProgrammeTeaser language="en" />
 
       <section id="why-meditation" className="scroll-mt-24 bg-[#F7F4ED] py-24 lg:py-36">
         <Container>

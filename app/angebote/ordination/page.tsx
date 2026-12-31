@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2, CircleAlert, ExternalLink } from "lucide-react";
 
 import Container from "@/components/ui/Container";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  pathname: "/angebote/ordination",
   title: "Deutschsprachige Ordination",
   description:
     "Informationen zur einmal jährlich stattfindenden deutschsprachigen Ordination im Wat Phra Dhammakaya Bavaria.",
-};
+});
 
 const programContents = [
   "Einführung in das Leben eines Theravāda-Mönchs",
@@ -131,7 +133,7 @@ export default function OrdinationPage() {
             <article className="rounded-[28px] bg-white p-7 sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9A7644]">Allgemeiner Bestandteil</p>
               <h2 className="mt-5 font-serif text-4xl text-[#153B36]">Vorbereitung</h2>
-              <p className="mt-5 leading-8 text-slate-600">Vor der Ordination findet eine Vorbereitungs- und Trainingsphase statt. Sie dient dazu, die Praxis, den gemeinschaftlichen Rahmen und die Anforderungen des Mönchslebens kennenzulernen. Eine konkrete Dauer für Wat Bavaria ist noch nicht bestätigt.</p>
+              <p className="mt-5 leading-8 text-slate-600">Vor der Ordination findet eine Vorbereitungs- und Trainingsphase statt. Sie dient dazu, die Praxis, den gemeinschaftlichen Rahmen und die Anforderungen des Mönchslebens kennenzulernen. Für 2027 ist das Programm vom 1. bis 15. August vorgesehen; Einzelheiten zur Vorbereitung bitte der offiziellen Ausschreibung entnehmen.</p>
             </article>
             <article className="rounded-[28px] bg-white p-7 sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9A7644]">Allgemeine Abfolge, keine Bavaria-Terminplanung</p>
@@ -141,7 +143,7 @@ export default function OrdinationPage() {
                   <li key={item} className="flex items-center gap-4 text-slate-600"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#153B36] text-sm font-semibold text-white">{index + 1}</span>{item}</li>
                 ))}
               </ol>
-              <p className="mt-7 border-t border-[#E5DED0] pt-5 text-sm leading-6 text-slate-500">Termine, Dauer und zeitliche Abfolge für Wat Bavaria werden erst mit der nächsten bestätigten Ausschreibung veröffentlicht.</p>
+              <p className="mt-7 border-t border-[#E5DED0] pt-5 text-sm leading-6 text-slate-500">Der für 2027 veröffentlichte Zeitraum ist 1.–15. August, die Zeremonie ist am 8. August vorgesehen. Den detaillierten Tagesablauf bestätigt der Veranstalter.</p>
             </article>
           </div>
         </Container>
@@ -187,7 +189,7 @@ export default function OrdinationPage() {
             <article className="rounded-[30px] border border-[#DED9CF] bg-white p-7 shadow-[0_18px_50px_rgba(21,59,54,0.05)] sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9A7644]">Ausblick</p>
               <h2 className="mt-5 font-serif text-4xl text-[#153B36]">Nächste deutschsprachige Ordination</h2>
-              <p className="mt-5 leading-8 text-slate-600">Der Termin der nächsten deutschsprachigen Ordination wird hier veröffentlicht, sobald er feststeht.</p>
+              <p className="mt-5 leading-8 text-slate-600">Laut offizieller Programmseite ist die nächste deutschsprachige Ordination vom <strong>1. bis 15. August 2027</strong> in Königsbrunn vorgesehen. Die Ordinationszeremonie ist für <strong>Sonntag, 8. August 2027</strong> geplant.</p>
             </article>
             <article className="rounded-[30px] border border-[#DED9CF] bg-white p-7 shadow-[0_18px_50px_rgba(21,59,54,0.05)] sm:p-9">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9A7644]">Vergangene Veranstaltung</p>
@@ -203,7 +205,7 @@ export default function OrdinationPage() {
           <div className="mx-auto max-w-3xl text-center text-white">
             <CheckCircle2 className="mx-auto h-9 w-9 text-[#D6BC8C]" />
             <h2 className="mt-5 font-serif text-4xl">Anmeldung</h2>
-            <p className="mt-5 text-lg leading-8 text-white/75">Die Anmeldung wird geöffnet, sobald Termin und Teilnahmebedingungen der nächsten Ordination feststehen.</p>
+            <p className="mt-5 text-lg leading-8 text-white/75">Informationen zum Anmeldestatus, Teilnahmebedingungen und möglichen Änderungen entnehmen Sie bitte der offiziellen Programmseite.</p><a href="https://www.monkslife.org/de/" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#153B36]">Offizielle Programmseite <ExternalLink className="h-4 w-4" /></a>
           </div>
         </Container>
       </section>

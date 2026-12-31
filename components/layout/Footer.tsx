@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import ChannelLinks from "@/components/programme/ChannelLinks";
+import { programmeRoutes } from "@/data/annualProgramme2027";
 import Container from "@/components/ui/Container";
 import { navigation } from "@/data/navigation";
 import { ORGANIZATION, SITE } from "@/lib/constants";
@@ -59,6 +61,7 @@ export default function Footer() {
           <div>
             <h3 className="mb-6 font-semibold text-[#153B36]">{isThai ? "เมนู" : "Navigation"}</h3>
             <ul className="space-y-4">
+              <li><Link href={programmeRoutes[isThai ? "th" : isEnglish ? "en" : "de"]} className="font-semibold text-[#153B36] hover:underline">{isThai ? "กำหนดการปี 2570" : isEnglish ? "2027 annual programme" : "Jahresprogramm 2027"}</Link></li>
               {activeNavigation.map((item) => (
                 <li key={item.id}>
                   <Link href={item.href} className="text-gray-600 transition hover:text-[#153B36]">{item.label}</Link>
@@ -74,6 +77,7 @@ export default function Footer() {
               <p>{isThai ? "ประเทศเยอรมนี" : isEnglish ? "Germany" : ORGANIZATION.country}</p>
               <a href={`mailto:${ORGANIZATION.email}`} className="inline-block transition hover:text-[#153B36]">{ORGANIZATION.email}</a>
             </div>
+            <ChannelLinks language={isThai ? "th" : isEnglish ? "en" : "de"} compact />
           </div>
         </div>
 

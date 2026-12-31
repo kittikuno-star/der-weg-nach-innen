@@ -86,6 +86,7 @@ const faqs = [
 const partnerRetreats = [
   {
     title: "Calm Camp Thailand 2027",
+    endDate: "2027-01-18",
     date: "2–18 January 2027",
     location: "Koh Samui, Thailand",
     image: "/images/partner-retreats/calm-camp-thailand-2027.jpg",
@@ -96,6 +97,7 @@ const partnerRetreats = [
   },
   {
     title: "Choose Your Retreat",
+    endDate: "2026-10-18",
     date: "17–18 October 2026",
     location: "Norton Park Hotel, England",
     image: "/images/partner-retreats/choose-your-retreat-october-2026.jpg",
@@ -121,6 +123,7 @@ function englishDate(dateValue: string) {
 export default function EnglishRetreatsPage() {
   const upcomingRetreats = getUpcomingRetreatEvents();
   const pastRetreats = getPastRetreatEvents();
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
   return (
     <>
@@ -347,7 +350,7 @@ export default function EnglishRetreatsPage() {
 
                   <div className="flex flex-1 flex-col p-7 sm:p-8">
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#B08D57]">
-                      Event offered by a partner centre
+                      {retreat.endDate >= today ? "Event offered by a partner centre" : "Past partner event"}
                     </p>
                     <h3 className="mt-3 font-serif text-3xl leading-tight text-[#153B36]">
                       {retreat.title}
@@ -374,6 +377,7 @@ export default function EnglishRetreatsPage() {
                     </p>
 
                     <div className="mt-7 flex flex-col items-start gap-4">
+                      {retreat.endDate >= today ? (
                       <a
                         href={retreat.contactHref}
                         target="_blank"
@@ -383,6 +387,7 @@ export default function EnglishRetreatsPage() {
                         {retreat.contactLabel}
                         <ExternalLink className="h-4 w-4" />
                       </a>
+                      ) : <p className="text-sm font-semibold text-slate-500">Past event · registration closed</p>}
                       {"websiteHref" in retreat ? (
                         <a
                           href={retreat.websiteHref}

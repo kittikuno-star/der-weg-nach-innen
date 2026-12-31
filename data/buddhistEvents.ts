@@ -256,11 +256,11 @@ export const buddhistEvents: BuddhistEvent[] = [
   },
   {
     id: "kathina-local",
-    title: "Kathinafest 2026 in Bavaria",
+    title: "Rückblick: Kathinafest 2026 in Bavaria",
     thaiTitle: "พิธีทอดกฐิน",
     category: "temple-festival",
     description:
-      "Das Kathinafest findet einmal im Jahr nach dem Ende der Regenzeitklausur statt. Im Wat Phra Dhammakaya Bavaria erwarten Sie die Kathinazeremonie, Rezitationen, Dhammaimpulse, ein gemeinsames Mittagessen und Zeit für Begegnung.",
+      "Das Kathinafest findet einmal im Jahr nach dem Ende der Regenzeitklausur statt. Das Kathinafest in Bavaria fand am 8. November 2026 statt. Eine Anmeldung ist nicht mehr möglich.",
     dates: [
       {
         value: "2026-11-08",
@@ -268,8 +268,7 @@ export const buddhistEvents: BuddhistEvent[] = [
       },
     ],
     templeSlugs: ["bavaria"],
-    registrationOpen: true,
-    registrationUrl: "https://forms.gle/kyCfxFFEoYfo8Vs1A",
+    registrationOpen: false,
     detailsUrl: "https://watbavaria.de/?p=168",
   },
   {

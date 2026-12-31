@@ -72,7 +72,7 @@ export const templeLocations: Record<string, TempleLocation> = {
     nameTh: "วัดพระธรรมกายบาวาเรีย",
     descriptionTh: "สถานที่อันสงบและเปิดกว้างสำหรับการทำสมาธิ การปฏิบัติธรรม และการพบปะพูดคุยอย่างเป็นกันเอง",
     website: "https://watbavaria.de/",
-    facebook: "https://www.facebook.com/watbavaria.de/",
+    facebook: "https://www.facebook.com/DhammakayaMeditationBayern/",
     featuredOffer: {
       de: {
         eyebrow: "Besonderer Schwerpunkt",
@@ -81,10 +81,26 @@ export const templeLocations: Record<string, TempleLocation> = {
           "Wat Phra Dhammakaya Bavaria ist ein vollwertiger buddhistischer Tempel. Als besonderen Schwerpunkt bietet der Tempel einmal jährlich eine deutschsprachige Ordination an.",
         details: [
           "Die deutschsprachige Ordination 2026 hat bereits stattgefunden.",
-          "Informationen zur nächsten Ordination werden veröffentlicht, sobald der Termin und die Teilnahmebedingungen feststehen.",
+          "Laut offizieller Programmseite: 1.–15. August 2027; Ordinationszeremonie am 8. August. Teilnahmebedingungen und Anmeldung bitte dort prüfen.",
         ],
         href: "/angebote/ordination",
         linkLabel: "Mehr über die Ordination erfahren",
+      },
+      en: {
+        eyebrow: "Featured programme",
+        title: "German-language ordination programme",
+        description: "Wat Phra Dhammakaya Bavaria offers an annual German-language ordination programme in the Theravāda tradition.",
+        details: ["The 2026 programme has ended.", "According to the official programme: 1–15 August 2027; ordination ceremony on 8 August. Check the organiser for eligibility and registration."],
+        href: "/en/offers/ordination",
+        linkLabel: "Learn more about ordination",
+      },
+      th: {
+        eyebrow: "กิจกรรมพิเศษ",
+        title: "โครงการบรรพชาอุปสมบทภาษาเยอรมัน",
+        description: "วัดพระธรรมกายบาวาเรียจัดโครงการบรรพชาอุปสมบทภาษาเยอรมันเป็นประจำทุกปี",
+        details: ["โครงการปี 2569 สิ้นสุดแล้ว", "ข้อมูลตามเว็บไซต์โครงการ: 1–15 สิงหาคม 2570 พิธีอุปสมบท 8 สิงหาคม กรุณาตรวจสอบคุณสมบัติและรายละเอียดการสมัครจากผู้จัด"],
+        href: "/th/offers/ordination",
+        linkLabel: "ดูรายละเอียดโครงการบรรพชาอุปสมบท",
       },
     },
   },

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpenText, CalendarDays, CheckCircle2, Clock3, Globe2, HeartHandshake, MapPin, Navigation } from "lucide-react";
 
+import { ProgrammeTeaser } from "@/components/programme/Programme2027";
 import FadeIn from "@/components/animations/FadeIn";
 import GermanyMap from "@/components/locations/GermanyMap";
 import TempleLocationPage from "@/components/locations/TempleLocationPage";
@@ -441,7 +442,7 @@ function ThaiAboutPage() {
   );
 }
 
-function ThaiPage({ content, image = "/images/hero/hero-01.png", separateImage = false }: { content: PageContent; image?: string; separateImage?: boolean }) {
+function ThaiPage({ content, image = "/images/hero/hero-01.png", separateImage = false, programme = false }: { content: PageContent; image?: string; separateImage?: boolean; programme?: boolean }) {
   return <div lang="th" className="bg-[#F8F6F0] text-slate-700">
     <section className="relative min-h-[440px] overflow-hidden bg-[#102F2B] text-white">
       {!separateImage && <Image src={image} alt="" fill priority sizes="100vw" className="object-cover object-center motion-safe:animate-[heroZoom_16s_ease-out_forwards]" />}
@@ -457,6 +458,7 @@ function ThaiPage({ content, image = "/images/hero/hero-01.png", separateImage =
         {separateImage && <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-white/15 bg-white/5 shadow-[0_24px_70px_rgba(0,0,0,0.25)]"><Image src={image} alt="ทีมงานและภารกิจของโครงการ" fill priority sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" /></div>}
       </Container>
     </section>
+    {programme && <ProgrammeTeaser language="th" />}
     <section className="py-20 lg:py-28">
       <Container>
         <div className="grid gap-8 lg:grid-cols-2">
@@ -555,5 +557,5 @@ export default async function ThaiCatchAllPage({ params }: ThaiPageProps) {
   if (key === "retreats") return <ThaiRetreatsPage />;
   const content = pages[key];
   if (!content) notFound();
-  return <ThaiPage content={content} image={pageImages[key]} separateImage={key === "about-us"} />;
+  return <ThaiPage content={content} image={pageImages[key]} separateImage={key === "about-us"} programme={key === "home"} />;
 }
