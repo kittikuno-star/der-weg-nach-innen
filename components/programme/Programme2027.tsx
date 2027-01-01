@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Video } from "lucide-react";
 import ChannelLinks from "@/components/programme/ChannelLinks";
 import Container from "@/components/ui/Container";
-import { onlineRegistrationUrl, programmeQuarterImages, programmeRoutes, programmeSessions, zoomMeetingUrl, type ProgrammeLanguage } from "@/data/annualProgramme2027";
+import { onlineRegistrationUrl, programmeQuarterImages, programmeRoutes, programmeSessions, zoomMeetingUrl, type ProgrammeLanguage, type ProgrammeSession } from "@/data/annualProgramme2027";
+import { getBerlinDateValue } from "@/lib/berlinDate";
 
 const copy = {
   de: {
@@ -18,6 +19,7 @@ const copy = {
     download: "Originalplakat ansehen",
     planned: "Geplanter Termin",
     quarters: ["Januar – März", "April – Juni", "Juli – September", "Oktober – Dezember"],
+    past: "Vergangene Termine",
     secondaryLanguage: "Thai",
   },
   en: {
@@ -32,6 +34,7 @@ const copy = {
     download: "View original poster",
     planned: "Planned date",
     quarters: ["January – March", "April – June", "July – September", "October – December"],
+    past: "Past dates",
     secondaryLanguage: "Thai",
   },
   th: {
@@ -46,6 +49,7 @@ const copy = {
     download: "เปิดโปสเตอร์ต้นฉบับ",
     planned: "กำหนดการเบื้องต้น",
     quarters: ["มกราคม – มีนาคม", "เมษายน – มิถุนายน", "กรกฎาคม – กันยายน", "ตุลาคม – ธันวาคม"],
+    past: "กำหนดการที่ผ่านมา",
     secondaryLanguage: "Deutsch",
   },
 } as const;
@@ -76,6 +80,10 @@ export function OnlineCourseCard({ language }: { language: ProgrammeLanguage }) 
 
 export function ProgrammeTeaser({ language }: { language: ProgrammeLanguage }) {
   const t=copy[language];
+  // Show the poster of the quarter that contains the next session.
+  const today=getBerlinDateValue();
+  const nextSession=programmeSessions.find(item=>item.date>=today) ?? programmeSessions[programmeSessions.length-1];
+  const quarter=Math.floor((Number(nextSession.date.slice(5,7))-1)/3);
   return <section id="programme-2027" className="border-b border-[#E5DED0] bg-white py-16 sm:py-24">
     <Container>
       <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
@@ -90,15 +98,25 @@ export function ProgrammeTeaser({ language }: { language: ProgrammeLanguage }) {
           <ChannelLinks language={language} />
         </div>
         <Link href={programmeRoutes[language]} className="relative mx-auto block aspect-[2/3] w-full max-w-sm overflow-hidden rounded-[24px] bg-[#F7F4ED] shadow-[0_24px_70px_rgba(21,59,54,0.12)]">
-          <Image src={programmeQuarterImages[0]} alt={t.title+" · "+t.quarters[0]} fill sizes="(min-width: 1024px) 34vw, 88vw" className="object-contain" />
+          <Image src={programmeQuarterImages[quarter]} alt={t.title+" · "+t.quarters[quarter]} fill sizes="(min-width: 1024px) 34vw, 88vw" className="object-contain" />
         </Link>
       </div>
     </Container>
   </section>;
 }
 
+function SessionList({ sessions, language }: { sessions: ProgrammeSession[]; language: ProgrammeLanguage }) {
+  return <ol className="divide-y divide-[#E5DED0]">
+    {sessions.map(session=><li key={session.date} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+      <time dateTime={session.date} className="text-sm font-semibold text-[#9A7644]">{localDate(session.date, language)}</time>
+      <div><p className="font-semibold leading-7 text-[#153B36]">{session[language]}</p><p lang={language === "th" ? "de" : "th"} className="mt-1 text-sm leading-6 text-slate-600">{language === "th" ? session.de : session.th}</p></div>
+    </li>)}
+  </ol>;
+}
+
 export default function Programme2027({ language }: { language: ProgrammeLanguage }) {
   const t=copy[language];
+  const today=getBerlinDateValue();
   return <div lang={language} className="bg-[#F7F4ED] text-slate-700">
     <section className="border-b border-[#E5DED0] bg-white py-14 sm:py-20">
       <Container>
@@ -119,6 +137,8 @@ export default function Programme2027({ language }: { language: ProgrammeLanguag
       <div className="mx-auto max-w-6xl space-y-14">
         {t.quarters.map((quarter,index)=>{
           const sessions=programmeSessions.filter(item=>Math.floor((Number(item.date.slice(5,7))-1)/3)===index);
+          const upcoming=sessions.filter(item=>item.date>=today);
+          const past=sessions.filter(item=>item.date<today);
           return <section key={quarter} id={"quarter-"+(index+1)} className="scroll-mt-24 rounded-[30px] border border-[#E3E1DA] bg-white p-5 shadow-sm sm:p-8">
             <h2 className="font-serif text-3xl text-[#153B36] sm:text-4xl">{quarter}</h2>
             <div className="mt-7 grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
@@ -128,12 +148,13 @@ export default function Programme2027({ language }: { language: ProgrammeLanguag
                 </a>
                 <a href={programmeQuarterImages[index]} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-[#153B36] underline decoration-[#B08D57] underline-offset-4">{t.download}</a>
               </div>
-              <ol className="divide-y divide-[#E5DED0]">
-                {sessions.map(session=><li key={session.date} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                  <time dateTime={session.date} className="text-sm font-semibold text-[#9A7644]">{localDate(session.date, language)}</time>
-                  <div><p className="font-semibold leading-7 text-[#153B36]">{session[language]}</p><p lang={language === "th" ? "de" : "th"} className="mt-1 text-sm leading-6 text-slate-600">{language === "th" ? session.de : session.th}</p></div>
-                </li>)}
-              </ol>
+              <div>
+                {upcoming.length > 0 ? <SessionList sessions={upcoming} language={language} /> : null}
+                {past.length > 0 ? <details className="mt-4 rounded-xl border border-[#E5DED0] bg-[#F7F4ED] px-5">
+                  <summary className="cursor-pointer py-4 font-semibold text-[#153B36]">{t.past} ({past.length})</summary>
+                  <SessionList sessions={past} language={language} />
+                </details> : null}
+              </div>
             </div>
           </section>;
         })}

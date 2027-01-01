@@ -4,7 +4,7 @@ import { BookOpen, CalendarDays, CircleHelp, Landmark, Users } from "lucide-reac
 import CeremonyRegistrationForm from "@/components/forms/CeremonyRegistrationForm";
 import RegistrationForm from "@/components/forms/RegistrationForm";
 import SchoolVisitForm from "@/components/forms/SchoolVisitForm";
-import { buddhistEvents, getBuddhistEvent } from "@/data/buddhistEvents";
+import { buddhistEvents, getBuddhistEvent, getUpcomingBuddhistEventDates, isBuddhistEventPast } from "@/data/buddhistEvents";
 import {
   getRetreatEvent,
   getUpcomingRetreatEvent,
@@ -87,7 +87,10 @@ export default function RegistrationHub({ language, basePath, kind, eventId, cou
     return <div className="rounded-[28px] border border-stone-200 bg-white p-8 text-center"><p className="text-lg text-slate-600">{t.contactText}</p><Link className="mt-6 inline-flex rounded-full bg-[#153B36] px-7 py-3 font-semibold text-white" href={contactPath}>{t.contact}</Link></div>;
   }
 
-  if ((kind === "ceremony" || !kind) && selectedCeremony?.registrationOpen) return <CeremonyRegistrationForm selectedEvent={selectedCeremony} initialTempleSlug={validTemple} />;
+  if ((kind === "ceremony" || !kind) && selectedCeremony && isBuddhistEventPast(selectedCeremony)) {
+    return <div className="rounded-[28px] border border-amber-200 bg-amber-50 p-8 text-center text-amber-950"><p className="text-lg font-semibold">{t.ended}</p><Link href={`${basePath}?art=ceremony`} className="mt-6 inline-flex rounded-full bg-[#153B36] px-7 py-3 font-semibold text-white">{t.ceremony}</Link></div>;
+  }
+  if ((kind === "ceremony" || !kind) && selectedCeremony?.registrationOpen) return <CeremonyRegistrationForm selectedEvent={{ ...selectedCeremony, dates: getUpcomingBuddhistEventDates(selectedCeremony) }} initialTempleSlug={validTemple} />;
   if ((kind === "retreat" || !kind) && selectedRetreat && !selectedUpcomingRetreat) {
     return <div className="rounded-[28px] border border-amber-200 bg-amber-50 p-8 text-center text-amber-950"><p className="text-lg font-semibold">{t.ended}</p><Link href={`${basePath}?art=retreat`} className="mt-6 inline-flex rounded-full bg-[#153B36] px-7 py-3 font-semibold text-white">{t.retreat}</Link></div>;
   }
@@ -109,7 +112,7 @@ export default function RegistrationHub({ language, basePath, kind, eventId, cou
   let offers: Array<{ id: string; title: string; detail: string; href: string; external?: boolean }> = [];
   if (kind === "retreat") offers = getUpcomingRetreatEvents().filter((item) => templeMatchesName(validTemple, item.temple)).map((item) => ({ id: item.id, title: item.temple, detail: `${item.dateLabel} · ${item.time}`, href: item.registrationUrl ?? `${basePath}?event=${item.id}${queryTemple}`, external: Boolean(item.registrationUrl) }));
   if (kind === "meditation") offers = getWeeklyCourseGroups().filter((group) => group.status === "active" && templeMatchesName(validTemple, group.temple)).map((group) => ({ id: group.id, title: group.temple, detail: `${group.postalCode} ${group.city}`, href: `${basePath}?course=${group.events[0].id}${queryTemple}` }));
-  if (kind === "ceremony") offers = buddhistEvents.filter((item) => item.registrationOpen && (!validTemple || item.templeSlugs.includes(validTemple))).flatMap((item) => item.dates.length ? item.dates.map((date) => ({ id: `${item.id}-${date.value}`, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: date.label, href: `${basePath}?ceremony=${item.id}${queryTemple}` })) : [{ id: item.id, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: t.dateSoon, href: `${basePath}?ceremony=${item.id}${queryTemple}` }]);
+  if (kind === "ceremony") offers = buddhistEvents.filter((item) => item.registrationOpen && !isBuddhistEventPast(item) && (!validTemple || item.templeSlugs.includes(validTemple))).flatMap((item) => item.dates.length ? getUpcomingBuddhistEventDates(item).map((date) => ({ id: `${item.id}-${date.value}`, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: date.label, href: `${basePath}?ceremony=${item.id}${queryTemple}` })) : [{ id: item.id, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: t.dateSoon, href: `${basePath}?ceremony=${item.id}${queryTemple}` }]);
 
   if (kind === "retreat" || kind === "meditation" || kind === "ceremony") {
     return <div className="space-y-6"><Link href={basePath} className="text-sm font-semibold text-[#8C6B35]">← {t.back}</Link>{validTemple && <p className="rounded-2xl bg-[#F1E9DA] px-5 py-4 font-semibold text-[#153B36]">{templeLocations[validTemple].name} · {templeLocations[validTemple].city}</p>}<div className="grid gap-4">{offers.map((offer) => offer.external ? <a key={offer.id} href={offer.href} target="_blank" rel="noopener noreferrer" className={itemClass}><h2 className="font-serif text-2xl text-[#153B36]">{offer.title}</h2><p className="mt-2 text-slate-600">{offer.detail}</p><span className="mt-4 inline-block font-semibold text-[#8C6B35]">{t.choose} →</span></a> : <Link key={offer.id} href={offer.href} className={itemClass}><h2 className="font-serif text-2xl text-[#153B36]">{offer.title}</h2><p className="mt-2 text-slate-600">{offer.detail}</p><span className="mt-4 inline-block font-semibold text-[#8C6B35]">{t.choose} →</span></Link>)}</div>{offers.length === 0 && <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">{t.noOffers}</div>}</div>;

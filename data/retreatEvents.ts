@@ -1,3 +1,5 @@
+import { getBerlinDateValue } from "@/lib/berlinDate";
+
 export type RetreatEvent = {
   id: string;
   temple: string;
@@ -79,19 +81,12 @@ export const retreatEvents: RetreatEvent[] = [
   },
 ];
 
-function getLocalDateValue(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 export function isRetreatPast(event: RetreatEvent, now = new Date()) {
-  return event.dateValue < getLocalDateValue(now);
+  return event.dateValue < getBerlinDateValue(now);
 }
 
 export function getUpcomingRetreatEvents(now = new Date()) {
-  const today = getLocalDateValue(now);
+  const today = getBerlinDateValue(now);
 
   return retreatEvents
     .filter((event) => event.dateValue >= today)
@@ -99,7 +94,7 @@ export function getUpcomingRetreatEvents(now = new Date()) {
 }
 
 export function getPastRetreatEvents(now = new Date()) {
-  const today = getLocalDateValue(now);
+  const today = getBerlinDateValue(now);
 
   return retreatEvents
     .filter((event) => event.dateValue < today)
@@ -122,7 +117,7 @@ export function getUpcomingRetreatEventsByTemple(
   temple: string,
   now = new Date(),
 ) {
-  const today = getLocalDateValue(now);
+  const today = getBerlinDateValue(now);
 
   return retreatEvents
     .filter((event) => event.temple === temple && event.dateValue >= today)
