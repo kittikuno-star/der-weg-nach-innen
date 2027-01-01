@@ -12,7 +12,6 @@ const copy = {
     intro: "52 geplante Themenabende mit Phra Kittikuno. Buddhistische Lehre, geführte Meditation und Austausch für den Alltag.",
     time: "Donnerstags · 19:30–20:45 Uhr (deutsche Ortszeit) · auf Deutsch",
     notice: "Unterrichtspausen und Feiertage sind noch nicht berücksichtigt. Änderungen sind möglich. Bitte bestätigen Sie den Termin vor der Teilnahme.",
-    cancellation: "Hinweis: Am 31. Dezember 2026 findet keine Online-Meditation statt.",
     agenda: "Zum vollständigen Jahresprogramm",
     register: "Zur Anmeldung",
     zoom: "Direkt zu Zoom",
@@ -27,7 +26,6 @@ const copy = {
     intro: "52 planned evenings with Phra Kittikuno: Buddhist teachings, guided meditation and discussion for everyday life.",
     time: "Thursdays · 19:30–20:45 (German local time) · sessions in German",
     notice: "Teaching breaks and public holidays are not yet included. Dates may change; please confirm before attending.",
-    cancellation: "Please note: there is no online meditation on 31 December 2026.",
     agenda: "View the full annual programme",
     register: "Register",
     zoom: "Join via Zoom",
@@ -42,7 +40,6 @@ const copy = {
     intro: "กำหนดการ 52 หัวข้อธรรมะกับพระกิตฺติคุโณ เรียนรู้หลักธรรม ฝึกสมาธิ และแลกเปลี่ยนข้อคิดเพื่อนำไปใช้ในชีวิตประจำวัน",
     time: "ทุกวันพฤหัสบดี · 19.30–20.45 น. (เวลาประเทศเยอรมนี) · ภาษาเยอรมัน",
     notice: "ยังไม่รวมวันหยุดและช่วงงดเรียน กำหนดการอาจเปลี่ยนแปลง กรุณาตรวจสอบก่อนเข้าร่วม",
-    cancellation: "วันที่ 31 ธันวาคม 2569 งดการทำสมาธิออนไลน์",
     agenda: "ดูกำหนดการตลอดปี",
     register: "สมัครเข้าร่วม",
     zoom: "เข้าร่วมทาง Zoom",
@@ -65,6 +62,18 @@ export function ProgrammeActions({ language }: { language: ProgrammeLanguage }) 
   </div>;
 }
 
+export function OnlineCourseCard({ language }: { language: ProgrammeLanguage }) {
+  const t=copy[language];
+  return <article lang={language} className="mx-auto mt-10 max-w-3xl rounded-[30px] border border-[#E3D5B8] bg-[#F7F2E8] p-8 sm:p-10">
+    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#9A7644]">Online · Zoom</p>
+    <h3 className="mt-5 font-serif text-3xl leading-tight text-[#153B36]">{t.subtitle}</h3>
+    <p className="mt-5 flex gap-3 font-semibold text-[#153B36]"><CalendarDays aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#B08D57]" />{t.time}</p>
+    <p className="mt-4 text-sm leading-6 text-slate-700">{t.notice}</p>
+    <ProgrammeActions language={language} />
+    <Link href={programmeRoutes[language]} className="mt-5 inline-flex items-center gap-2 font-semibold text-[#153B36] underline decoration-[#B08D57] underline-offset-4">{t.agenda}<ArrowRight aria-hidden="true" className="size-4" /></Link>
+  </article>;
+}
+
 export function ProgrammeTeaser({ language }: { language: ProgrammeLanguage }) {
   const t=copy[language];
   return <section id="programme-2027" className="border-b border-[#E5DED0] bg-white py-16 sm:py-24">
@@ -76,7 +85,6 @@ export function ProgrammeTeaser({ language }: { language: ProgrammeLanguage }) {
           <p className="mt-6 text-lg leading-8 text-slate-600">{t.intro}</p>
           <p className="mt-5 flex gap-3 text-base font-semibold text-[#153B36]"><CalendarDays aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#B08D57]" />{t.time}</p>
           <p className="mt-5 rounded-2xl border border-[#E5DED0] bg-[#F7F4ED] p-4 text-sm leading-6 text-slate-700">{t.notice}</p>
-          <p className="mt-3 text-sm text-slate-600">{t.cancellation}</p>
           <Link href={programmeRoutes[language]} className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-[#153B36] px-6 py-3 font-semibold text-[#153B36] hover:bg-[#F7F4ED]">{t.agenda}<ArrowRight aria-hidden="true" className="size-4" /></Link>
           <ProgrammeActions language={language} />
           <ChannelLinks language={language} />
@@ -100,7 +108,6 @@ export default function Programme2027({ language }: { language: ProgrammeLanguag
           <p className="mt-6 text-lg leading-8">{t.intro}</p>
           <p className="mt-5 font-semibold text-[#153B36]">{t.time}</p>
           <p className="mt-5 rounded-2xl border border-[#E5DED0] bg-[#F7F4ED] p-4 text-sm leading-6">{t.notice}</p>
-          <p className="mt-3 text-sm">{t.cancellation}</p>
           <ProgrammeActions language={language} />
           <nav aria-label={t.title} className="mt-8 flex flex-wrap gap-3">
             {t.quarters.map((label,index)=><a key={label} href={"#quarter-"+(index+1)} className="rounded-full border border-[#D8C9AD] px-4 py-2 text-sm font-semibold text-[#153B36] hover:bg-[#F7F4ED]">{label}</a>)}

@@ -224,7 +224,7 @@ export default function AboutPage() {
                 <div className="relative h-[360px] overflow-hidden bg-[#EFE9DD] sm:h-[420px]">
                   <Image
                     src="/images/about/phra-kittikuno.jpeg"
-                    alt="Phra Somkait Kittikuno"
+                    alt="Phra Kittikuno"
                     fill
                     priority
                     sizes="(min-width: 1024px) 50vw, 100vw"
@@ -236,7 +236,7 @@ export default function AboutPage() {
                     Vision and project leadership
                   </p>
                   <h3 className="mt-4 font-serif text-3xl text-[#153B36]">
-                    Phra Somkait Kittikuno
+                    Phra Kittikuno
                   </h3>
                   <p className="mt-4 leading-7 text-slate-600">
                     Responsible for the vision, strategic direction and overall

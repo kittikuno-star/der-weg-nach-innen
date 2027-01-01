@@ -55,12 +55,11 @@ export default function ImpressumPage() {
                 Vertretungsberechtigte Geschäftsführung
               </h2>
               <p className="mt-4">
-                Phibul Choompolpaisal, Chantira Ehrlich, Thunthip
-                Wongwaideeying, Wairot Treenet und Nikorn Wongkaew.
+                Chantira Ehrlich, Wairot Treenet und Nikorn Wongkaew.
               </p>
               <p className="mt-3 text-sm text-slate-500">
-                Angaben gemäß dem vorliegenden Handelsregisterauszug des
-                Amtsgerichts Augsburg, Abruf vom 1. Februar 2012. Bei Änderungen
+                Angaben gemäß dem Handelsregisterauszug des Amtsgerichts
+                Augsburg, Abruf vom 1. Januar 2027. Bei Änderungen
                 im Handelsregister werden diese Angaben aktualisiert.
               </p>
             </section>
@@ -80,7 +79,7 @@ export default function ImpressumPage() {
                 Verantwortlich für redaktionelle Inhalte
               </h2>
               <p className="mt-4">
-                Phra Somkait Pumarin, Anschrift wie oben.
+                Somkait Pumarin, Anschrift wie oben.
               </p>
             </section>
 

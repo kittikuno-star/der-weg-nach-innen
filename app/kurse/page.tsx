@@ -12,6 +12,7 @@ import {
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import { OnlineCourseCard } from "@/components/programme/Programme2027";
 import { getWeeklyCourseGroups } from "@/data/weeklyCourseEvents";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -478,6 +479,8 @@ export default function CoursesPage() {
               );
             })}
           </div>
+
+          <OnlineCourseCard language="de" />
 
           <p className="mx-auto mt-10 max-w-4xl text-center text-sm leading-7 text-slate-500">
             Änderungen sind vorbehalten. Bei kurzfristigen Änderungen

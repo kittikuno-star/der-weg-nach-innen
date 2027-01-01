@@ -11,6 +11,7 @@ import TempleLocationPage from "@/components/locations/TempleLocationPage";
 import Container from "@/components/ui/Container";
 import { getPastRetreatEvents, getUpcomingRetreatEvents } from "@/data/retreatEvents";
 import { templeLocationList, templeLocations } from "@/data/templeLocations";
+import { OnlineCourseCard } from "@/components/programme/Programme2027";
 import { getWeeklyCourseGroups } from "@/data/weeklyCourseEvents";
 import { pageMetadata } from "@/lib/seo";
 
@@ -156,7 +157,7 @@ function ThaiCoursesPage() {
             <div className="mx-auto max-w-4xl text-center">
               <p className="text-sm font-semibold tracking-[0.28em] text-[#D6BC8C]">หลักสูตรสมาธิ</p>
               <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">ฝึกสมาธิร่วมกันอย่างสม่ำเสมอ</h1>
-              <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-white/80 sm:text-lg">ตารางด้านล่างดึงข้อมูลจากกำหนดการส่วนกลางของเว็บไซต์โดยตรง เมื่อมีการเปลี่ยนวันหรือเวลา จึงแก้ไขเพียงที่เดียว</p>
+              <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-white/80 sm:text-lg">เข้าร่วมได้ทั้งผู้เริ่มต้นและผู้มีประสบการณ์ โดยไม่มีค่าใช้จ่าย</p>
               <p className="mt-5 font-semibold text-[#E7D7B8]">ภาษาที่ใช้ในกิจกรรม: ภาษาเยอรมัน</p>
             </div>
           </FadeIn>
@@ -197,6 +198,8 @@ function ThaiCoursesPage() {
               );
             })}
           </div>
+
+          <OnlineCourseCard language="th" />
         </Container>
       </section>
     </div>
@@ -402,7 +405,7 @@ function ThaiAboutPage() {
             <div className="mx-auto max-w-4xl text-center">
               <p className="text-sm font-semibold tracking-[0.3em] text-[#D6BC8C]">เกี่ยวกับเรา</p>
               <h1 className="mt-5 text-4xl font-semibold leading-[1.18] text-white sm:text-5xl lg:text-6xl">เส้นทางร่วมกัน<span className="block text-[#E7D7B8]">สู่ความสงบภายใน</span></h1>
-              <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-white/80 sm:text-lg">“Der Weg nach Innen” เชื่อมโยงกิจกรรมสมาธิของวัดพุทธในประเทศเยอรมนี และทำให้การเรียนรู้สมาธิเข้าถึงได้อย่างเปิดกว้าง เข้าใจง่าย และร่วมสมัย</p>
+              <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-white/80 sm:text-lg">“Der Weg nach innen” เชื่อมโยงกิจกรรมสมาธิของวัดพุทธในประเทศเยอรมนี และทำให้การเรียนรู้สมาธิเข้าถึงได้อย่างเปิดกว้าง เข้าใจง่าย และร่วมสมัย</p>
               <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
                 <Link href="/th/offers" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#E4CFA7] px-7 py-3.5 font-semibold text-[#153B36] transition hover:bg-white">ดูกิจกรรม<ArrowRight className="h-4 w-4" /></Link>
                 <Link href="/th/locations" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 px-7 py-3.5 font-semibold text-white transition hover:bg-white/10">ดูสถานที่</Link>
@@ -434,7 +437,7 @@ function ThaiAboutPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center"><p className="text-sm font-semibold tracking-[0.3em] text-[#B08D57]">ร่วมกันสร้างสรรค์</p><h2 className="mt-5 text-3xl font-semibold text-[#153B36] sm:text-4xl">ผู้ที่อยู่เบื้องหลังโครงการ</h2></div>
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            {[{ name: "Phra Somkait Kittikuno", role: "วิสัยทัศน์และการบริหารโครงการ", image: "/images/about/phra-kittikuno.jpeg", text: "รับผิดชอบวิสัยทัศน์ ทิศทางเชิงกลยุทธ์ และการพัฒนาโครงการโดยรวม" }, { name: "Phramaha Ekkarach", role: "เนื้อหาและชุมชน", image: "/images/about/phra-ekkarach.jpeg", text: "รับผิดชอบการพัฒนาและถ่ายทอดเนื้อหา รวมถึงการดูแลและเชื่อมโยงชุมชน" }].map((person, index) => <FadeIn key={person.name} delay={index * 0.1}><article className="overflow-hidden rounded-[32px] border border-[#E4E5E1] bg-[#F7F6F2] shadow-[0_20px_60px_rgba(21,59,54,0.08)]"><div className="relative h-[340px] overflow-hidden bg-[#EFE9DD] sm:h-[400px]"><Image src={person.image} alt={person.name} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-center" /></div><div className="p-7 sm:p-8"><p className="text-xs font-semibold tracking-[0.24em] text-[#B08D57]">{person.role}</p><h3 className="mt-4 text-2xl font-semibold text-[#153B36] sm:text-3xl">{person.name}</h3><p className="mt-4 leading-7 text-slate-600">{person.text}</p></div></article></FadeIn>)}
+            {[{ name: "Phra Kittikuno", role: "วิสัยทัศน์และการบริหารโครงการ", image: "/images/about/phra-kittikuno.jpeg", text: "รับผิดชอบวิสัยทัศน์ ทิศทางเชิงกลยุทธ์ และการพัฒนาโครงการโดยรวม" }, { name: "Phramaha Ekkarach", role: "เนื้อหาและชุมชน", image: "/images/about/phra-ekkarach.jpeg", text: "รับผิดชอบการพัฒนาและถ่ายทอดเนื้อหา รวมถึงการดูแลและเชื่อมโยงชุมชน" }].map((person, index) => <FadeIn key={person.name} delay={index * 0.1}><article className="overflow-hidden rounded-[32px] border border-[#E4E5E1] bg-[#F7F6F2] shadow-[0_20px_60px_rgba(21,59,54,0.08)]"><div className="relative h-[340px] overflow-hidden bg-[#EFE9DD] sm:h-[400px]"><Image src={person.image} alt={person.name} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain object-center" /></div><div className="p-7 sm:p-8"><p className="text-xs font-semibold tracking-[0.24em] text-[#B08D57]">{person.role}</p><h3 className="mt-4 text-2xl font-semibold text-[#153B36] sm:text-3xl">{person.name}</h3><p className="mt-4 leading-7 text-slate-600">{person.text}</p></div></article></FadeIn>)}
           </div>
         </Container>
       </section>

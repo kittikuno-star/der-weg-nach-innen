@@ -32,7 +32,7 @@ export default function ContactLocationSelect({
         Wat Phra Dhammakaya Rheinland (Ingelheim, Rheinland-Pfalz)
       </option>
       <option value="hamburg">
-        Dhammakaya Hamburg (Gerdau, Niedersachsen)
+        Wat Phra Dhammakaya Hamburg (Gerdau, Niedersachsen)
       </option>
       <option value="berlin">
         Wat Phra Dhammakaya Berlin (Blankenfelde-Mahlow, Brandenburg)

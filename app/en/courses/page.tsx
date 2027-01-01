@@ -12,6 +12,7 @@ import {
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import { OnlineCourseCard } from "@/components/programme/Programme2027";
 import { getWeeklyCourseGroups } from "@/data/weeklyCourseEvents";
 
 
@@ -470,6 +471,8 @@ export default function EnglishCoursesPage() {
               );
             })}
           </div>
+
+          <OnlineCourseCard language="en" />
 
           <p className="mx-auto mt-10 max-w-4xl text-center text-sm leading-7 text-slate-500">
             Schedules may change. Registered participants will be informed personally about short-notice changes when contact details are available. Current dates will also be published on this website.

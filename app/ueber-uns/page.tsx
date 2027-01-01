@@ -17,7 +17,7 @@ import { routes } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "Über uns",
   description:
-    "Erfahren Sie mehr über Der Weg nach Innen, unsere Ausrichtung, unsere Werte und die Menschen hinter dem Projekt.",
+    "Erfahren Sie mehr über Der Weg nach innen, unsere Ausrichtung, unsere Werte und die Menschen hinter dem Projekt.",
 };
 
 const values = [
@@ -212,7 +212,7 @@ export default function AboutPage() {
               Menschen hinter dem Projekt
             </h2>
             <p className="mt-6 text-lg leading-8 text-slate-600">
-              Hinter „Der Weg nach Innen“ stehen buddhistische Mönche und
+              Hinter „Der Weg nach innen“ stehen buddhistische Mönche und
               engagierte Unterstützer. Sie verbinden Erfahrung in Meditation,
               buddhistischer Lehre, Gemeinschaft, Medien und Technik.
             </p>
@@ -228,7 +228,7 @@ export default function AboutPage() {
                 <div className="relative h-[360px] overflow-hidden bg-[#EFE9DD] sm:h-[420px]">
                   <Image
                     src="/images/about/phra-kittikuno.jpeg"
-                    alt="Phra Somkait Kittikuno"
+                    alt="Phra Kittikuno"
                     fill
                     priority
                     sizes="(min-width: 1024px) 50vw, 100vw"
@@ -240,7 +240,7 @@ export default function AboutPage() {
                     Vision und Projektleitung
                   </p>
                   <h3 className="mt-4 font-serif text-3xl text-[#153B36]">
-                    Phra Somkait Kittikuno
+                    Phra Kittikuno
                   </h3>
                   <p className="mt-4 leading-7 text-slate-600">
                     Verantwortlich für die Vision, die strategische Ausrichtung

@@ -163,7 +163,7 @@ export default function Header() {
       ? createPortal(
           <div
             id="mobile-navigation"
-            className="fixed inset-0 z-[9999] overflow-y-auto bg-white lg:hidden"
+            className="fixed inset-0 z-[9999] overflow-y-auto bg-white min-[1400px]:hidden"
             role="dialog"
             aria-modal="true"
             aria-label={
@@ -324,7 +324,7 @@ export default function Header() {
           <div className="flex h-20 items-center justify-between">
             <Link
               href={homeHref}
-              className="min-w-0 cursor-pointer"
+              className="shrink-0 cursor-pointer whitespace-nowrap"
               aria-label={
                 isEnglish
                   ? "The Way Within — home"
@@ -345,7 +345,7 @@ export default function Header() {
             </Link>
 
             <nav
-              className="hidden items-center gap-8 lg:flex"
+              className="hidden items-center gap-8 min-[1400px]:flex"
               aria-label={
                 isEnglish
                   ? "Main navigation"
@@ -365,7 +365,7 @@ export default function Header() {
               )}
             </nav>
 
-            <div className="hidden items-center gap-4 lg:flex">
+            <div className="hidden items-center gap-4 min-[1400px]:flex">
               <Link
                 href={languageLinks.de}
                 aria-current={
@@ -426,7 +426,7 @@ export default function Header() {
               }
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
-              className="relative z-10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E4E0D7] bg-white text-[#153B36] shadow-sm transition hover:bg-[#F7F4ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57] focus-visible:ring-offset-2 lg:hidden"
+              className="relative z-10 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E4E0D7] bg-white text-[#153B36] shadow-sm transition hover:bg-[#F7F4ED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57] focus-visible:ring-offset-2 min-[1400px]:hidden"
             >
               <Menu
                 aria-hidden="true"
