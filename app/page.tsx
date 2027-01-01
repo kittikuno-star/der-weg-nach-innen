@@ -10,6 +10,7 @@ import {
   SunMedium,
 } from "lucide-react";
 
+import UpcomingDates from "@/components/home/UpcomingDates";
 import { ProgrammeTeaser } from "@/components/programme/Programme2027";
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
@@ -109,7 +110,7 @@ export default function HomePage() {
         </Container>
 
         <a
-          href="#warum-meditation"
+          href="#upcoming-dates"
           aria-label="Zum nächsten Abschnitt"
           className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.28em] text-white/65 transition hover:text-white lg:flex"
         >
@@ -118,20 +119,9 @@ export default function HomePage() {
         </a>
       </section>
 
-      <ProgrammeTeaser language="de" />
+      <UpcomingDates language="de" />
 
-      <section className="border-b border-[#E5DED0] bg-[#F7F4ED] py-12">
-        <Container>
-          <div className="mx-auto flex max-w-5xl flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#9A7644]">Rückblick · 8. November 2026</p>
-              <h2 className="mt-3 font-serif text-3xl text-[#153B36]">Kathinafest 2026 in Königsbrunn</h2>
-              <p className="mt-2 leading-7 text-slate-600">Die Veranstaltung ist beendet. Eine Anmeldung ist nicht mehr möglich.</p>
-            </div>
-            <a href="https://watbavaria.de/?p=168" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center rounded-full border border-[#153B36] bg-white px-6 py-3 font-semibold text-[#153B36] hover:bg-[#EEF2EF]">Zum Rückblick <ArrowRight className="ml-2 h-4 w-4" /></a>
-          </div>
-        </Container>
-      </section>
+      <ProgrammeTeaser language="de" />
 
       <section id="warum-meditation" className="bg-[#F7F4ED] py-24 lg:py-36">
         <Container>

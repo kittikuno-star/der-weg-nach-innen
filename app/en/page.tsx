@@ -10,6 +10,7 @@ import {
   SunMedium,
 } from "lucide-react";
 
+import UpcomingDates from "@/components/home/UpcomingDates";
 import { ProgrammeTeaser } from "@/components/programme/Programme2027";
 import FadeIn from "@/components/animations/FadeIn";
 import Button from "@/components/ui/Button";
@@ -92,7 +93,7 @@ export default function EnglishHomePage() {
         </Container>
 
         <a
-          href="#why-meditation"
+          href="#upcoming-dates"
           aria-label="Continue to the next section"
           className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs uppercase tracking-[0.28em] text-white/65 transition hover:text-white lg:flex"
         >
@@ -100,6 +101,8 @@ export default function EnglishHomePage() {
           <ArrowDown className="h-5 w-5 motion-safe:animate-bounce" />
         </a>
       </section>
+
+      <UpcomingDates language="en" />
 
       <ProgrammeTeaser language="en" />
 

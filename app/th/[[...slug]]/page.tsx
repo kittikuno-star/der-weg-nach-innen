@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpenText, CalendarDays, CheckCircle2, Clock3, Globe2, HeartHandshake, MapPin, Navigation } from "lucide-react";
 
+import UpcomingDates from "@/components/home/UpcomingDates";
 import { ProgrammeTeaser } from "@/components/programme/Programme2027";
 import FadeIn from "@/components/animations/FadeIn";
 import GermanyMap from "@/components/locations/GermanyMap";
@@ -461,6 +462,7 @@ function ThaiPage({ content, image = "/images/hero/hero-01.png", separateImage =
         {separateImage && <div className="relative aspect-[16/10] overflow-hidden rounded-[28px] border border-white/15 bg-white/5 shadow-[0_24px_70px_rgba(0,0,0,0.25)]"><Image src={image} alt="ทีมงานและภารกิจของโครงการ" fill priority sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover" /></div>}
       </Container>
     </section>
+    {programme && <UpcomingDates language="th" />}
     {programme && <ProgrammeTeaser language="th" />}
     <section className="py-20 lg:py-28">
       <Container>
