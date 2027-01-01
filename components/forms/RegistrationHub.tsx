@@ -36,7 +36,7 @@ const copy = {
     school: "Schul- und Gruppenbesuch", schoolText: "Besuch, Tempelführung oder Programm für eine Gruppe",
     contact: "Allgemeine Frage", contactText: "Wenn Sie noch nicht wissen, welches Angebot passt",
     choose: "Angebot auswählen", noOffers: "Für diesen Tempel ist derzeit kein Termin eingetragen. Bitte wählen Sie einen anderen Tempel oder stellen Sie eine allgemeine Anfrage.",
-    allTemples: "Alle Tempel", back: "Andere Art der Anmeldung wählen", dateSoon: "Termin folgt in Kürze",
+    allTemples: "Alle Tempel", back: "Andere Art der Anmeldung wählen", dateSoon: "Termin folgt in Kürze", moreDates: (count: number) => `${count} weitere Termine im Formular wählbar`,
     ended: "Dieser Termin ist beendet.", externalRegistration: "Zur externen Anmeldung",
   },
   en: {
@@ -48,7 +48,7 @@ const copy = {
     school: "School or group visit", schoolText: "Temple visit, guided tour or group programme",
     contact: "General question", contactText: "If you are not yet sure which offer is right",
     choose: "Choose offer", noOffers: "There is currently no date for this temple. Please choose another temple or send a general enquiry.",
-    allTemples: "All temples", back: "Choose another registration type", dateSoon: "Date coming soon",
+    allTemples: "All temples", back: "Choose another registration type", dateSoon: "Date coming soon", moreDates: (count: number) => `${count} more dates available in the form`,
     ended: "This event has ended.", externalRegistration: "Continue to external registration",
   },
   th: {
@@ -60,7 +60,7 @@ const copy = {
     school: "โรงเรียนและหมู่คณะ", schoolText: "เยี่ยมชมวัด นำชม หรือจัดกิจกรรมสำหรับหมู่คณะ",
     contact: "คำถามทั่วไป", contactText: "กรณียังไม่แน่ใจว่ากิจกรรมใดเหมาะสม",
     choose: "เลือกกิจกรรม", noOffers: "ขณะนี้วัดแห่งนี้ยังไม่มีวันจัดกิจกรรม กรุณาเลือกวัดอื่นหรือส่งคำถามทั่วไป",
-    allTemples: "วัดทั้งหมด", back: "เลือกประเภทการลงทะเบียนอื่น", dateSoon: "จะแจ้งกำหนดการเร็ว ๆ นี้",
+    allTemples: "วัดทั้งหมด", back: "เลือกประเภทการลงทะเบียนอื่น", dateSoon: "จะแจ้งกำหนดการเร็ว ๆ นี้", moreDates: (count: number) => `เลือกวันอื่นได้อีก ${count} วันในแบบฟอร์ม`,
     ended: "กิจกรรมนี้สิ้นสุดลงแล้ว", externalRegistration: "ไปยังแบบฟอร์มลงทะเบียนภายนอก",
   },
 } as const;
@@ -112,7 +112,10 @@ export default function RegistrationHub({ language, basePath, kind, eventId, cou
   let offers: Array<{ id: string; title: string; detail: string; href: string; external?: boolean }> = [];
   if (kind === "retreat") offers = getUpcomingRetreatEvents().filter((item) => templeMatchesName(validTemple, item.temple)).map((item) => ({ id: item.id, title: item.temple, detail: `${item.dateLabel} · ${item.time}`, href: item.registrationUrl ?? `${basePath}?event=${item.id}${queryTemple}`, external: Boolean(item.registrationUrl) }));
   if (kind === "meditation") offers = getWeeklyCourseGroups().filter((group) => group.status === "active" && templeMatchesName(validTemple, group.temple)).map((group) => ({ id: group.id, title: group.temple, detail: `${group.postalCode} ${group.city}`, href: `${basePath}?course=${group.events[0].id}${queryTemple}` }));
-  if (kind === "ceremony") offers = buddhistEvents.filter((item) => item.registrationOpen && !isBuddhistEventPast(item) && (!validTemple || item.templeSlugs.includes(validTemple))).flatMap((item) => item.dates.length ? getUpcomingBuddhistEventDates(item).map((date) => ({ id: `${item.id}-${date.value}`, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: date.label, href: `${basePath}?ceremony=${item.id}${queryTemple}` })) : [{ id: item.id, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: t.dateSoon, href: `${basePath}?ceremony=${item.id}${queryTemple}` }]);
+  if (kind === "ceremony") offers = buddhistEvents.filter((item) => item.registrationOpen && !isBuddhistEventPast(item) && (!validTemple || item.templeSlugs.includes(validTemple))).map((item) => {
+    const dates = getUpcomingBuddhistEventDates(item);
+    return { id: item.id, title: language === "th" && item.thaiTitle ? item.thaiTitle : item.title, detail: dates.length === 0 ? t.dateSoon : dates.length === 1 ? dates[0].label : `${dates[0].label} · ${t.moreDates(dates.length - 1)}`, href: `${basePath}?ceremony=${item.id}${queryTemple}` };
+  });
 
   if (kind === "retreat" || kind === "meditation" || kind === "ceremony") {
     return <div className="space-y-6"><Link href={basePath} className="text-sm font-semibold text-[#8C6B35]">← {t.back}</Link>{validTemple && <p className="rounded-2xl bg-[#F1E9DA] px-5 py-4 font-semibold text-[#153B36]">{templeLocations[validTemple].name} · {templeLocations[validTemple].city}</p>}<div className="grid gap-4">{offers.map((offer) => offer.external ? <a key={offer.id} href={offer.href} target="_blank" rel="noopener noreferrer" className={itemClass}><h2 className="font-serif text-2xl text-[#153B36]">{offer.title}</h2><p className="mt-2 text-slate-600">{offer.detail}</p><span className="mt-4 inline-block font-semibold text-[#8C6B35]">{t.choose} →</span></a> : <Link key={offer.id} href={offer.href} className={itemClass}><h2 className="font-serif text-2xl text-[#153B36]">{offer.title}</h2><p className="mt-2 text-slate-600">{offer.detail}</p><span className="mt-4 inline-block font-semibold text-[#8C6B35]">{t.choose} →</span></Link>)}</div>{offers.length === 0 && <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">{t.noOffers}</div>}</div>;

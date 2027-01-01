@@ -38,6 +38,24 @@ export type BuddhistEvent = {
 
 export const allTempleSlugs = Object.keys(templeLocations);
 
+/** First Sunday of the current month and of the following eleven months. */
+export function getFirstSundays(now = new Date()): BuddhistEventDate[] {
+  const [year, month] = getBerlinDateValue(now).split("-").map(Number);
+  const format = new Intl.DateTimeFormat("de-DE", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  return Array.from({ length: 12 }, (_, offset) => {
+    const date = new Date(Date.UTC(year, month - 1 + offset, 1));
+    date.setUTCDate(1 + ((7 - date.getUTCDay()) % 7));
+    return { value: date.toISOString().slice(0, 10), label: format.format(date) };
+  });
+}
+
 export const buddhistEvents: BuddhistEvent[] = [
   {
     id: "stuttgart-buddhistische-andacht",
@@ -90,12 +108,7 @@ export const buddhistEvents: BuddhistEvent[] = [
     category: "monthly",
     description:
       "Am ersten Sonntag des Monats kommen Menschen in Dhammakaya-Tempeln und Meditationszentren weltweit zur zeitgleichen Meditation zusammen. Im Mittelpunkt stehen die Verehrung von Buddha, Dhamma und Sangha, die gemeinsame Meditation und das symbolische Darbringen sorgfältig vorbereiteter Speisen und Blumen.",
-    dates: [
-      { value: "2026-09-06", label: "Sonntag, 6. September 2026" },
-      { value: "2026-10-04", label: "Sonntag, 4. Oktober 2026" },
-      { value: "2026-11-01", label: "Sonntag, 1. November 2026" },
-      { value: "2026-12-06", label: "Sonntag, 6. Dezember 2026" },
-    ],
+    dates: getFirstSundays(),
     templeSlugs: allTempleSlugs,
     participationOptions: [
       "Weltweite Meditation – Sommerzeit 04:30 Uhr / Winterzeit 03:30 Uhr",
