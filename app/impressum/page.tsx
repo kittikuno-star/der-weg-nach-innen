@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import Container from "@/components/ui/Container";
+import { ORGANIZATION } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Impressum",
@@ -41,6 +42,14 @@ export default function ImpressumPage() {
                   className="font-medium text-[#153B36] underline decoration-[#B08D57] underline-offset-4"
                 >
                   info@derwegnachinnen.de
+                </a>
+                <br />
+                Telefon:{" "}
+                <a
+                  href={ORGANIZATION.phoneHref}
+                  className="whitespace-nowrap font-medium text-[#153B36] underline decoration-[#B08D57] underline-offset-4"
+                >
+                  {ORGANIZATION.phone}
                 </a>
               </p>
               <p className="mt-4">

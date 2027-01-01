@@ -12,4 +12,6 @@ export const ORGANIZATION = {
   name: "DIDE - Dhammakaya International Deutschland gemeinnützige GmbH",
   country: "Deutschland",
   email: "info@derwegnachinnen.de",
+  phone: "+49 155 63477646",
+  phoneHref: "tel:+4915563477646",
 };

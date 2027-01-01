@@ -17,6 +17,7 @@ import FadeIn from "@/components/animations/FadeIn";
 import PageHero from "@/components/sections/PageHero";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import { ORGANIZATION } from "@/lib/constants";
 import GeneralContactForm from "@/components/forms/GeneralContactForm";
 
 export const metadata: Metadata = {
@@ -233,6 +234,13 @@ export default function ContactPage() {
                   Bitte beschreiben Sie Ihr Anliegen kurz. Bei Fragen zu einem
                   Standort oder Termin nennen Sie uns bitte auch die
                   betreffende Stadt oder Region.
+                </p>
+
+                <p className="mt-5 text-lg leading-8 text-slate-600">
+                  Telefon:{" "}
+                  <a href={ORGANIZATION.phoneHref} className="whitespace-nowrap font-semibold text-[#153B36] underline decoration-[#B08D57]/60 underline-offset-4 transition hover:text-[#B08D57]">
+                    {ORGANIZATION.phone}
+                  </a>
                 </p>
 
                 <div className="mt-8 rounded-[24px] border border-[#E1DED6] bg-white p-6">
