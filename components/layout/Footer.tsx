@@ -76,6 +76,7 @@ export default function Footer() {
               <p>{ORGANIZATION.name}</p>
               <p>{isThai ? "ประเทศเยอรมนี" : isEnglish ? "Germany" : ORGANIZATION.country}</p>
               <a href={`mailto:${ORGANIZATION.email}`} className="inline-block transition hover:text-[#153B36]">{ORGANIZATION.email}</a>
+              <p>{isThai ? "โทรศัพท์" : isEnglish ? "Phone" : "Telefon"}: <a href={ORGANIZATION.phoneHref} className="whitespace-nowrap transition hover:text-[#153B36]">{ORGANIZATION.phone}</a></p>
             </div>
             <ChannelLinks language={isThai ? "th" : isEnglish ? "en" : "de"} compact />
           </div>

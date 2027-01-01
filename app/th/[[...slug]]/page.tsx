@@ -10,6 +10,7 @@ import FadeIn from "@/components/animations/FadeIn";
 import GermanyMap from "@/components/locations/GermanyMap";
 import TempleLocationPage from "@/components/locations/TempleLocationPage";
 import Container from "@/components/ui/Container";
+import { ORGANIZATION } from "@/lib/constants";
 import { getPastRetreatEvents, getUpcomingRetreatEvents } from "@/data/retreatEvents";
 import { templeLocationList, templeLocations } from "@/data/templeLocations";
 import { OnlineCourseCard } from "@/components/programme/Programme2027";
@@ -67,13 +68,14 @@ const pages: Record<string, PageContent> = {
   ], cta: { label: "ทำความรู้จักกิจกรรม", href: "/th/offers" } },
   contact: { eyebrow: "ติดต่อ", title: "เรายินดีรับฟังและตอบคำถาม", intro: "หากมีคำถามเกี่ยวกับหลักสูตรสมาธิ One Day Retreat การเยี่ยมชมวัด หรือกิจกรรมอื่น ๆ สามารถติดต่อเราได้โดยตรง", sections: [
     { title: "อีเมล", text: "info@derwegnachinnen.de" },
+    { title: "โทรศัพท์", text: ORGANIZATION.phone },
     { title: "เพื่อให้เราตอบได้รวดเร็ว", text: "กรุณาระบุชื่อ กิจกรรมหรือสถานที่ที่สนใจ วันที่ต้องการเข้าร่วม และคำถามของท่าน" },
   ], cta: { label: "ส่งอีเมล", href: "mailto:info@derwegnachinnen.de" } },
   registration: { eyebrow: "ลงทะเบียน", title: "ลงทะเบียนเข้าร่วมกิจกรรม", intro: "กรุณาเลือกกิจกรรมหรือสถานที่ที่ต้องการเข้าร่วม แล้วกรอกแบบฟอร์มลงทะเบียนภาษาไทย", sections: [
     { title: "ข้อมูลที่ควรระบุ", text: "กรุณาแจ้งชื่อ นามสกุล อีเมล กิจกรรมและวันที่ต้องการเข้าร่วม ส่วนหมายเลขโทรศัพท์กรอกหรือไม่กรอกก็ได้" },
     { title: "การยืนยัน", text: "หลังจากได้รับข้อมูลแล้ว เราจะส่งรายละเอียดและการยืนยันกลับทางอีเมล" },
   ], cta: { label: "เปิดแบบฟอร์มลงทะเบียน", href: "/th/registration" } },
-  "legal-notice": { eyebrow: "ข้อมูลทางกฎหมาย", title: "ข้อมูลผู้รับผิดชอบเว็บไซต์", intro: "ฉบับภาษาเยอรมันเป็นฉบับที่มีผลทางกฎหมาย ข้อความภาษาไทยนี้จัดทำขึ้นเพื่อช่วยให้เข้าใจข้อมูลเบื้องต้น", sections: [{ title: "ผู้ให้บริการ", text: "DIDE - Dhammakaya International Deutschland gemeinnützige GmbH — Heinkelstr. 1, 86343 Königsbrunn — Amtsgericht Augsburg, HRB 24820 — อีเมล: info@derwegnachinnen.de" }], cta: { label: "ดูฉบับภาษาเยอรมัน", href: "/impressum" } },
+  "legal-notice": { eyebrow: "ข้อมูลทางกฎหมาย", title: "ข้อมูลผู้รับผิดชอบเว็บไซต์", intro: "ฉบับภาษาเยอรมันเป็นฉบับที่มีผลทางกฎหมาย ข้อความภาษาไทยนี้จัดทำขึ้นเพื่อช่วยให้เข้าใจข้อมูลเบื้องต้น", sections: [{ title: "ผู้ให้บริการ", text: "DIDE - Dhammakaya International Deutschland gemeinnützige GmbH — Heinkelstr. 1, 86343 Königsbrunn — Amtsgericht Augsburg, HRB 24820 — อีเมล: info@derwegnachinnen.de — โทรศัพท์: +49 155 63477646" }], cta: { label: "ดูฉบับภาษาเยอรมัน", href: "/impressum" } },
   privacy: { eyebrow: "การคุ้มครองข้อมูล", title: "นโยบายความเป็นส่วนตัว", intro: "เราใช้ข้อมูลส่วนบุคคลเฉพาะเท่าที่จำเป็นสำหรับการติดต่อ การลงทะเบียน และการดำเนินกิจกรรม", sections: [
     { title: "การติดต่อและการลงทะเบียน", text: "ข้อมูลที่ท่านส่งจะใช้เพื่อตอบคำถามหรือดำเนินการลงทะเบียนเท่านั้น และจะไม่ส่งต่อให้บุคคลภายนอกโดยไม่มีเหตุผลทางกฎหมาย" },
     { title: "ฉบับที่มีผลทางกฎหมาย", text: "นโยบายภาษาเยอรมันเป็นฉบับที่มีผลทางกฎหมาย ข้อความภาษาไทยเป็นคำอธิบายเพื่อความเข้าใจ" },
@@ -473,6 +475,13 @@ function ThaiPage({ content, image = "/images/hero/hero-01.png", separateImage =
               {section.title === "อีเมล" ? (
                 <a
                   href={`mailto:${section.text}`}
+                  className="font-semibold text-[#153B36] underline decoration-[#B08D57]/60 underline-offset-4 transition hover:text-[#B08D57]"
+                >
+                  {section.text}
+                </a>
+              ) : section.title === "โทรศัพท์" ? (
+                <a
+                  href={ORGANIZATION.phoneHref}
                   className="font-semibold text-[#153B36] underline decoration-[#B08D57]/60 underline-offset-4 transition hover:text-[#B08D57]"
                 >
                   {section.text}
