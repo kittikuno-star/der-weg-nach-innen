@@ -1,4 +1,5 @@
 import { templeLocations, type TempleLocationSlug } from "@/data/templeLocations";
+import { getBerlinDateValue } from "@/lib/berlinDate";
 
 export type BuddhistEventCategory =
   | "monthly"
@@ -311,18 +312,11 @@ export function getBuddhistEventsByTemple(templeSlug: string) {
   return buddhistEvents.filter((event) => event.templeSlugs.includes(templeSlug));
 }
 
-function getLocalDateValue(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 export function getUpcomingBuddhistEventDates(
   event: BuddhistEvent,
   now = new Date(),
 ) {
-  const today = getLocalDateValue(now);
+  const today = getBerlinDateValue(now);
   return event.dates.filter((date) => date.value >= today);
 }
 
@@ -330,6 +324,23 @@ export function getPastBuddhistEventDates(
   event: BuddhistEvent,
   now = new Date(),
 ) {
-  const today = getLocalDateValue(now);
+  const today = getBerlinDateValue(now);
   return event.dates.filter((date) => date.value < today);
+}
+
+/** All dates are over. Events without any date yet ("Termin folgt") are not past. */
+export function isBuddhistEventPast(event: BuddhistEvent, now = new Date()) {
+  return (
+    event.dates.length > 0 &&
+    getUpcomingBuddhistEventDates(event, now).length === 0
+  );
+}
+
+export function getPastBuddhistEvents(now = new Date()) {
+  const lastDate = (event: BuddhistEvent) =>
+    event.dates[event.dates.length - 1].value;
+
+  return buddhistEvents
+    .filter((event) => isBuddhistEventPast(event, now))
+    .sort((a, b) => lastDate(b).localeCompare(lastDate(a)));
 }
